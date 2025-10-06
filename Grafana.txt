@@ -1,0 +1,53 @@
+
+
+SSL configuration for https
+----------------------------
+
+Command
+----------
+>>openssl req -newkey rsa:2048 -nodes -keyout grafana.key -x509 -days 365 -out grafana.crt
+
+Its asks for following
+
+-----
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [XX]:UK
+State or Province Name (full name) []:warwickshire
+Locality Name (eg, city) [Default City]:rugby
+Organization Name (eg, company) [Default Company Ltd]:Aetherhive
+Organizational Unit Name (eg, section) []:sensorcloud
+Common Name (eg, your name or your server's hostname) []:aetherhive.net
+Email Address []:pg.saji@gmail.com
+------------------------------------------------------------
+This creates:
+
+grafana.crt → certificate
+
+grafana.key → private key
+
+Place them in a secure directory, e.g. /etc/grafana/ssl/
+
+>> sudo mkdir /etc/grafana/ssl
+
+
+>>sudo cp grafana.crt /etc/grafana/ssl/
+>>sudo cp grafana.key /etc/grafana/ssl/
+
+[ec2-user@ip-172-31-33-155 ~]$ sudo chown root:grafana /etc/grafana/ssl/grafana.key
+[ec2-user@ip-172-31-33-155 ~]$ sudo chmod 640 /etc/grafana/ssl/grafana.key
+
+
+Edit grafana.ini
+
+[server]
+protocol = https
+cert_file = /etc/grafana/ssl/grafana.crt
+cert_key = /etc/grafana/ssl/grafana.key
+http_port = 3000
+
